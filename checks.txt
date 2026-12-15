@@ -1,0 +1,49 @@
+﻿All 504 periods passed at k = 2..8 and m = 2..7.
+Spacings 1, 2, 3, 7. G = 64, 129/2, 10007.
+Checked 13230 individual legs, scaling, and all three extrema.
+Both deletion controls rejected.
+Fixed-point equations for L M^2 and H M coincide.
+g  first overlap  A_s/B_(s-1)               A_(s+1)/B_s
+  4        4   [1.40063803, 1.40063804]   [0.96945864, 0.96945865]
+  5        6   [1.24563901, 1.24563902]   [0.94900920, 0.94900921]
+ 10       20   [1.02364304, 1.02364305]   [0.91115479, 0.91115480]
+ 20       55   [1.04197009, 1.04197010]   [0.98727349, 0.98727350]
+ 50      189   [1.01841721, 1.01841722]   [0.99764166, 0.99764167]
+100      453   [1.00704557, 1.00704558]   [0.99687442, 0.99687443]
+Certified limits g - A_(s+1)/B_s -> s+1 for s=1..6.
+g=100, bounds on g - A_(s+1)/B_s
+  s=1  [1.95049704, 1.95049705]
+  s=2  [2.95971194, 2.95971195]
+  s=3  [3.94000604, 3.94000605]
+  s=4  [4.91021288, 4.91021289]
+  s=5  [5.87061879, 5.87061880]
+  s=6  [6.82132459, 6.82132460]
+g=10000, bounds on g - A_(s+1)/B_s
+  s=1  [1.99950004, 1.99950005]
+  s=2  [2.99959997, 2.99959998]
+  s=3  [3.99940000, 3.99940001]
+  s=4  [4.99910002, 4.99910003]
+  s=5  [5.99870006, 5.99870007]
+  s=6  [6.99820013, 6.99820014]
+g=100000000, bounds on g - A_(s+1)/B_s
+  s=1  [1.99999995, 1.99999996]
+  s=2  [2.99999995, 2.99999996]
+  s=3  [3.99999994, 3.99999995]
+  s=4  [4.99999991, 4.99999992]
+  s=5  [5.99999987, 5.99999988]
+  s=6  [6.99999982, 6.99999983]
+g=4, gaps 1 and 2, 12 legs, max t=21, W=357
+g=9/2, gaps 1 and 3, 16 legs, max t=935/8, W=79475/32
+g=10, gaps 1 and 6, 28 legs, max t=1111111, W=112222211
+All rational checks passed.
+g=101/100, t=200/99, 3 blocks, 10 legs, longest subdivision 1
+g=6/5, t=5/2, 3 blocks, 10 legs, longest subdivision 1
+g=4/3, t=3, 3 blocks, 10 legs, longest subdivision 1
+g=3/2, t=4, 3 blocks, 10 legs, longest subdivision 1
+g=7/4, t=8, 3 blocks, 10 legs, longest subdivision 1
+g=19/10, t=20, 4 blocks, 17 legs, longest subdivision 2
+g=199/100, t=200, 6 blocks, 47 legs, longest subdivision 8
+g=2, t=5, 2 blocks, 9 legs, longest subdivision 1
+g=9/4, t=97/16, 2 blocks, 9 legs, longest subdivision 1
+g=3, t=10, 2 blocks, 9 legs, longest subdivision 1
+All small-quotient cycles passed.

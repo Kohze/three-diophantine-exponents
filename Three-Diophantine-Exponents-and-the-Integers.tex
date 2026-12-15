@@ -1,0 +1,667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three Diophantine exponents and the integers},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={Diophantine approximation, intermediate exponents, parametric geometry of numbers, semialgebraic sets, definability}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\wh}{\widehat\omega}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\J}{\mathcal J}
+\newcommand{\X}{\mathcal X}
+\newcommand{\id}{\mathrm{id}}
+\title{\vspace{-34pt}Three Diophantine exponents and the integers\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We show that three classical exponents of Diophantine approximation can
+encode the integers. In every dimension $n\ge4$, for each $2\le k\le n-2$,
+the joint spectrum of $\wh_{k-1},\omega_{k-1},\omega_k$ is not definable
+in any o-minimal expansion of the real field. The numbers of connected components of the
+one-dimensional fibers are unbounded. In dimension four we determine
+the entire fiber over $(g,g^2)$ for every $g\ge1$. Its component count is
+$g\log g-\tfrac32\log g+O(1)$. A first-order formula applied to the
+successive gaps defines the integers in the real field expanded by this
+spectrum. The construction uses only exponent values, with no auxiliary
+period parameter.
+\end{abstract}
+\noindent\textbf{Keywords}\quad Diophantine approximation, intermediate exponents,
+parametric geometry of numbers, semialgebraic sets, definability.
+
+\section{The results}
+
+For a unit vector $u\in\R^n$ with $\Q$-linearly independent coordinates,
+the exponents $\wh_{k-1}(u)$ and $\omega_{k-1}(u)$ refer to approximation
+by rational vector subspaces $V$ of dimension $k$. They are the suprema
+of $w$ for which the inequalities
+\[
+  H(V)\le X,\qquad H(V)\operatorname{dist}(u,V)\le X^{-w}
+\]
+are soluble for all sufficiently large $X$ and for arbitrarily large $X$,
+respectively. The height $H(V)$ is the Euclidean covolume of $V\cap\mathbb Z^n$.
+Define
+\[
+  \J_{k,n}=\{(\wh_{k-1}(u),\omega_{k-1}(u),\omega_k(u))\}\cap\R^3,
+\]
+where the three coordinates come from the same $u$. Our first theorem
+concerns only one extra ordinary exponent beyond the usual pair.
+
+\begin{theorem}\label{general}
+For $n\ge4$ and $2\le k\le n-2$, the fibers of $\J_{k,n}$ over the
+first two coordinates have unbounded numbers of connected components.
+Consequently $\J_{k,n}$ is not semialgebraic, or even definable in an
+o-minimal expansion of the ordered real field.
+\end{theorem}
+
+Roy \cite{RoyTop} proved compactness and connectedness for spectra of
+linear observables of successive minima, with a semialgebraicity theorem
+in dimension three. Rivard-Cooke and Roy \cite[Section 1 and Theorem 5.1]{Counter}
+constructed nonsemialgebraic examples with $n+1$ linear forms in every
+dimension $n\ge4$. They asked how few forms suffice and singled out the
+case of two. Theorem~\ref{general} uses three signed sums of consecutive
+coordinates. A single observable has interval image by connectedness.
+A companion manuscript \cite{TwoForms} treats two general linear forms.
+It leaves the case of a form and its negative open.
+
+For clarity, the full compact joint spectrum, with all exponents
+compactified by $x\mapsto 1/(1+x)$, also cannot be definable. Projection,
+restriction to the finite part of the three chosen coordinates, and a
+rational change of variables would give $\J_{k,n}$. We impose no finiteness
+condition on the discarded exponents.
+
+In dimension four the first two coordinates satisfy the sharp inequality
+$\omega_1\ge\wh_1^2$ by \cite[Theorem 2.7]{RCR}.
+On its equality locus write
+\[
+ \X_g=\{(1+c)/(1+g^2):(g,g^2,c)\in\J_{2,4}\}.
+\]
+Define, for $t>1$,
+\begin{equation}\label{maps}
+ M(t)=\frac{gt}{t-1},\qquad L(t)=(g-1)t+2,\qquad
+ H(t)=\left(g+\frac1{g-1}\right)t-\frac2{g-1}.
+\end{equation}
+Powers of these maps denote iteration. Juxtaposition denotes composition,
+with the rightmost map applied first.
+
+\begin{theorem}\label{four}
+For $g>1$ and $s\ge1$ let $A_s,B_s$ be the unique fixed points
+in $[g+1,\infty)$ of $L^{s-1}M$ and $H^{s-1}M^2$, respectively. Then
+\[
+                    \X_g= I_g\cap\bigcup_{s\ge1}[A_s,B_s],\qquad
+ I_g=\begin{cases}[2,2/(2-g)]&1<g<2,\\ [2,\infty)&g\ge2.\end{cases}
+\]
+At $g=1$ the fiber is $\{2\}$. For $g>1$ every finite value is realized by a self-similar system. The first interval
+is the singleton $\{g+1\}$. The number of components is the first $s$
+for which $B_s\ge A_{s+1}$, and equals
+$g\log g-\tfrac32\log g+O(1)$ as $g\to\infty$.
+\end{theorem}
+
+\begin{theorem}\label{integers}
+The ordered real field with a predicate for $\J_{2,4}$ defines
+$\mathbb Z$ without parameters. The same holds for the full compact
+joint spectrum in dimension four.
+\end{theorem}
+
+In fact only the square equality locus with $g\ge4$ is used.
+The defining operation measures a multiplicative gap and subtracts it
+from $g$. Its finite limiting values are precisely $2,3,4,\ldots$.
+In particular, no logarithm or exponential is needed in the definition.
+
+\section{The periodic model}
+
+Write $m=n-k$. We use the representation of the joint spectrum by
+proper $n$-systems \cite{RoyTop,RCR,RoyPGN}. The coordinates are ordered
+and nonnegative, their sum is the time $q$, and one coordinate increases
+at unit speed at a time. At an upward change of moving index the two
+ranks must be tied, hence so are all intervening ranks. The paths are
+continuous and piecewise linear, with finitely many pieces on compact
+intervals. Properness means that the first coordinate tends to infinity.
+
+Write $X$ for the sum of the first $m$ entries, $P$ for the sum of
+the first $m-1$, $D=X-P$ for the largest bottom entry and $T=q-X$
+for the sum of the last $k$. By \cite[(3.2) and Proposition 3.7]{RCR},
+the triples $(a,b,1+c)$ with $(a,b,c)\in\J_{k,n}$ form the finite closure
+of the triples
+\begin{equation}\label{three}
+             a=\min T/X,\qquad b=\max T/X,\qquad W=\max q/P
+\end{equation}
+on positive periods. Indeed a period repeats by a common dilation greater
+than one, so its extrema give the corresponding limits inferior and superior
+along a proper system. Conversely the joint density statement permits
+simultaneous approximation of all three coordinates by self-similar
+systems. Cut each at a sufficiently late positive row and its dilate.
+The projection of the compact full spectrum is closed, and the coordinate
+changes are continuous on its finite part. This gives equality with the
+stated closure.
+Here $q/P=1+(q-P)/P$ explains the shift by one. For the interpretation
+by linear forms one takes the lower limits of $-X/q,X/q,P/q$, followed
+by rational changes of coordinates on the finite part. The correspondence
+uses all proper systems in the realization direction, so tied coordinates
+in a construction cause no difficulty.
+
+Extend a period in both directions by scaling. Every rank moves.
+A \emph{start} is a switch from bottom to top motion. At that point
+the smallest top entry equals $D$. Call the start \emph{selected} if
+the ensuing top run reaches at least the second top rank, counting from
+the bottom of the top group. Selected starts exist because the largest
+coordinate moves. A \emph{block} runs from one selected start to the next.
+Use primes at the latter. Let $V$ and $d$ be the top sum and the
+smallest top entry at the end of the initial top run. Denote by $U$
+the sum of the first two top entries at the initial start. Crossing
+the cut between them requires a tie. Until the next selected start
+only the smallest top entry can move in the top group. Hence
+\begin{equation}\label{block}
+ d\ge U-D,\qquad D'\ge d,\qquad T'=V+D'-d,\qquad V\le bX .
+\end{equation}
+
+Mark the block if a rank among the first $m-1$ moves in it.
+There is at least one mark per period. At a mark the subsequent
+upward crossing between ranks $m-1$ and $m$ implies $P'\ge D$.
+As $P$ is nondecreasing we have
+\begin{equation}\label{reset}
+   P'\ge X/2\quad\text{at a mark},\qquad P'=P\quad\text{otherwise}.
+\end{equation}
+The number of blocks between successive marked starts, with the
+initial block included and the terminal one excluded, will be called
+their spacing. We will bound the third extremum in terms of the largest spacing.
+
+
+\section{Separated ranges in every intermediate dimension}
+
+Put $r=k-2$, $S_j(x)=\sum_{i=0}^{j-1}x^i$ and, for $G\ge64$, set
+\[
+  A=S_r(G)+(G-2)G^r,\qquad
+  \mathcal W_G=\{1+c:(A,AG,c)\in\J_{k,n}\}.
+\]
+Thus $A$ depends on $k,G$ but not on $m$. Our two assertions are
+\begin{align}
+ \mathcal W_G&\subseteq\bigcup_{s\ge1}
+    \left[\frac{AG}{64}(G-8)^s,\,64AG(G+8)^s\right],\label{outer}\\
+ \frac{1+AG}{R_s}&\in\mathcal W_G,\qquad
+ R_s=1-\frac{1}{1+G^{-s}+\cdots+G^{-(m-1)s}}\quad(s\ge1).\label{inner}
+\end{align}
+
+\subsection*{Growth of a block}
+First take periods whose first two extrema are $a,ag$, sufficiently
+close to $A,AG$. For fixed $G,k$ we may require
+\begin{equation}\label{near}
+ A/2\le a\le2A,\qquad |g-G|\le1,\qquad
+ a\ge S_r(g)+(g-3)g^r .
+\end{equation}
+The last inequality is strict at the target. We claim that at every
+selected start
+\begin{equation}\label{pressure}
+                         U\ge(g-3)X .
+\end{equation}
+For $r=0$ this is immediate. Otherwise give the start index $r$.
+For $i=r-1,\ldots,0$, choose the last preceding top run reaching
+at least rank $k-i$ before start $i+1$. Use $X_i,T_i,V_i$ at
+these runs and $U_i$ for the sum of the first $k-i$ top entries
+at their starts. Put $H_i=(T_{i+1}-V_i)/a\ge0$. We have
+\[
+   X_{i+1}\le gX_i+H_i,\qquad
+   U_{i+1}\ge U_i-X_i+aH_i.
+\]
+For the first inequality use $aX_{i+1}\le T_{i+1}$ and $V_i\le agX_i$.
+For the second, each of the first $k-i-1$ top ranks at the end of
+the run is at least the initial value at the following rank. This follows
+by crossing each cut upwards, allowing ties at the start. In the gap
+to start $i+1$ all top growth is among these $k-i-1$ ranks.
+
+Write $C_j=S_j(g)+(g-3)g^j$. Then $C_{j+1}=1+gC_j$ and
+$a\ge C_r\ge C_j$ for $j\le r$. Starting with $U_0\ge aX_0$,
+the two inequalities give $U_i\ge C_{r-i}X_i$ by induction.
+This proves \eqref{pressure}.
+
+Now $d\ge(g-4)X$ by \eqref{block}, and $aX'\le agX+X'$.
+Since $a\ge g-3$ we obtain
+\begin{equation}\label{growth}
+ (g-4)X\le X'\le(g+2)X,\qquad P'=X'-D'\le6X .
+\end{equation}
+At the end of the initial top run $P$ has not changed and
+$V\ge(a-1)X'$. Throughout the block $q\le agX+2X'$.
+In view of \eqref{near}, the time $q$ at that end is at least
+$AGX/8$, and the time anywhere in the block is at most $8AGX$.
+
+Number blocks cyclically, using integer lifts. If consecutive marks
+have indices $i,j$, the starting residuals in blocks $i+1,\ldots,j$
+are all the same, between $X_i/2$ and $8X_i$ by \eqref{reset} and
+\eqref{growth}. In each such block the residual can only increase.
+Take the largest spacing $s=j-i$. The estimate at the end of the
+initial top run of block $j$ gives the lower endpoint in \eqref{outer}.
+The estimate throughout each block gives the upper endpoint since
+no spacing exceeds $s$. This proves the inclusion for nearby periods.
+The union in \eqref{outer} is locally finite, so passage to the finite
+closure proves the assertion for the arithmetic spectrum.
+
+\subsection*{Realizing each spacing}
+Fix $s\ge1$ and put $\rho=G^s$. Prescribe $X_i=G^i$.
+At $i=0$ use the bottom list $(\rho^{1-m},\ldots,\rho^{-1},1)$
+normalized to sum one. At step zero replace its smallest entry by
+$G-1$ plus the removed value. At steps $1,\ldots,s-1$ replace the
+largest entry so that the new sum is $X_{i+1}$. At $s$ the list is
+$\rho$ times the original list. Extend by scaling. The residual
+$P_i$ is constant for $1\le i\le s$ and at most $X_{i-1}$ at
+all indices. Thus $(1-1/G)X_i\le D_i\le X_i$.
+
+Use the top list
+\[
+     (D_i,D_{i+1},\ldots,D_{i+r},C_i^*),
+     \qquad \text{of sum } AX_i .
+\]
+We have $D_{i+r}\le C_i^*\le D_{i+r+1}$ because
+\[
+ S_r(G)+2G^r\le A\le(1-1/G)S_{r+2}(G)=G^{r+1}-G^{-1}.
+\]
+Raise $D_i$ through the top list to $C_{i+1}^*$, sorting at ties.
+Then raise $C_i^*$ to $D_{i+r+1}$. Finally move the prescribed
+bottom entry to the new maximum. Each rise starts at the last rank
+of its initial tie. Successive rises begin at values no greater
+than the preceding endpoint, and the next top run begins at the
+new bottom maximum. Thus all transitions are legal.
+
+The quotient $T/X$ rises from $A$ to $AG$ and returns to $A$.
+Immediately before the bottom motion at step zero, $q/P=(1+AG)/R_s$.
+While the smallest entry rises to the old maximum, $P$ and $q$ increase
+at the same speed, so $q/P$ decreases. Thereafter $P$ stays constant
+until the corresponding motion of the next period. This proves
+\eqref{inner}.
+
+\subsection*{Proof of Theorem~\ref{general}}
+As $1/(1+G^s)\le R_s\le G^{-s}$, each displayed interval in
+\eqref{outer} contains its witness from \eqref{inner}.
+The $s$th interval is strictly to the left of the next one whenever
+\[
+          4096\left(\frac{G+8}{G-8}\right)^s<G-8 .
+\]
+This holds simultaneously for $1\le s\le\lfloor G\log G/64\rfloor$
+for all sufficiently large $G$, by $\log(1+t)\le t$. Both sequences
+of endpoints increase. Hence the number of components is unbounded.
+
+For a semialgebraic subset of $\R^3$, specialize its defining polynomials
+at fixed first and second coordinates. The nonzero polynomials in the
+remaining coordinate have a uniformly bounded total number of roots.
+Their signs are constant between the roots, which gives a contradiction.
+For an o-minimal structure the uniform bound follows from cell
+decomposition \cite[Theorem 3.12]{Coste}. This proves Theorem~\ref{general}.
+The same argument works if finiteness of every discarded exponent is
+required, since the witnesses are all positive periodic systems.
+\hfill$\square$
+
+
+\section{An exact recurrence on the square boundary}\label{fourproof}
+
+Fix $g>1$. For this section $k=m=2$. We first obtain constraints on
+$\X_g$ by taking a sequence of positive periods whose three extrema
+$(a,b,W_0)$ converge to $(g,g^2,W)$, where $W/(1+g^2)\in\X_g$.
+All error terms $o(1)$ in this section tend to zero along this sequence
+at fixed $g$. They are uniform over the blocks of each period.
+
+At a selected start the row has the form $(P,D,D,F)$. Put
+\[
+ t=X/P,\qquad F_0=(a-1)X+P,\qquad \delta=b-a^2 .
+\]
+Then $t\ge2$ and $d\ge F\ge F_0$ by \eqref{block}.
+At every block there is an exact identity
+\begin{equation}\label{slack}
+ \delta X=a(P'-D)+(a-1)(D'-F_0)+(d-F_0)
+                    +(bX-V)+(T'-aX').
+\end{equation}
+Indeed, substitute $T'=V+D'-d$ and $D+F_0=aX$.
+At a mark $P'\ge D$, so all terms on the right are nonnegative once $a>1$.
+There is at least one mark. For sufficiently late periods $a>1$, so $\delta\ge0$. At every mark
+\begin{equation}\label{limits}
+ P'=D+o(X),\qquad D'=F_0+o(X),\qquad V=bX+o(X).
+\end{equation}
+Here $o(X)$ means an error bounded by $X$ times a quantity tending
+to zero uniformly. Since $t\le q/P\le W_0$ at the start, the variables
+$t$ stay in a compact interval. It follows that
+\begin{equation}\label{rec}
+ \begin{array}{ll}
+ t'=M(t)+o(1) &\text{at a mark},\\
+ L(t)-o(1)\le t'\le H(t)+o(1)&\text{otherwise}.
+ \end{array}
+\end{equation}
+Indeed at an unmarked block $P'=P$ and $D'\ge F_0$, while
+\[
+ aX'\le bX+D'-d\le bX+X'-P-F_0 .
+\]
+Thus $(a-1)t'\le(b-a+1)t-2$, as required.
+
+\subsection*{Locating the maximum of the third coordinate}
+Let $Z$ be the largest marked $t$ in a period. We claim
+\begin{equation}\label{markedmax}
+                    W_0=(1+g^2)Z+o(1).
+\end{equation}
+The lower estimate follows by evaluating $q/P$ at the end of the
+initial top run of the maximizing mark, using \eqref{limits}.
+For the upper estimate, consider a marked block up to the end of
+the last motion of rank one in it. At each such time $v$ the second
+entry $D(v)$ is at most $P'$. Indeed there must subsequently be an
+upward crossing of the first cut, possibly at the instant in question.
+The top sum is at most $bX+D'-d$, and $P(v)\ge P$. Hence
+\[
+ \frac{v}{P(v)}
+ \le 1+\frac{P'+bX+D'-d}{P}
+ = (1+b)t+o(1).
+\]
+From the end of this last motion to the next marked start $P(v)$
+stays constant and the ratio increases. This proves \eqref{markedmax}.
+In particular the argument does not require the first bottom motion
+to be at rank one.
+
+\subsection*{Bounds in terms of the longest spacing}
+By \eqref{markedmax} we have $Z\to z=W/(1+g^2)$.
+For $1<g<2$ write $K=2/(2-g)$. At marked starts $F\ge D$
+and $F\le d=F_0+o(X)$ imply $t\le K+o(1)$, so $z\in I_g$.
+If $g\ge2$ the inclusion is automatic.
+
+For $g\ge2$, unmarked updates increase $t$ by at least one on
+late periods, so the spacings are bounded. For $1<g<2$, a subsequence
+of spacings tending to infinity forces $z=K$. Indeed, starting after
+a mark, iterate $t'\ge L(t)-\varepsilon$ for $j$ unmarked steps,
+where $\varepsilon\to0$ bounds the errors in \eqref{rec}.
+The terminal marked input is at least
+\[
+ K-(K-2)(g-1)^j-\varepsilon/(2-g).
+\]
+We will see that $K$ belongs to the displayed union in Theorem~\ref{four}.
+
+It remains to pass to a subsequence with a fixed maximum spacing $s$.
+Every marked input is at least $M(Z)-o(1)$. Indeed the previous marked
+input is at most $Z$, $M$ decreases, and $L(t)\ge t$ on $I_g$.
+For $g<2$ one uses $M([2,K])\subseteq[2,K]$ and iterates the lower
+estimate from $M(Z)$ with boundedly many errors, without requiring the
+intermediate approximants to belong to $I_g$. Thus $z\ge M(z)$,
+or $z\ge g+1$.
+
+Apply \eqref{rec} across a spacing of length $s$ for the lower bound,
+and across the spacing ending at the maximum for the upper bound.
+Continuity on a compact interval and bounded spacing give
+\begin{equation}\label{fixedinequalities}
+             L^{s-1}M(z)\le z\le H^{s-1}M^2(z).
+\end{equation}
+For the second inequality the preceding marked input is at least
+$M(Z)-o(1)$, so its output is at most $M^2(Z)+o(1)$.
+Extra applications of $H$ can only increase the upper bound.
+
+The left map is decreasing. The right map is
+increasing, bounded and strictly concave, since
+\[
+                M^2(t)=\frac{g^2t}{(g-1)t+1}.
+\]
+At $g+1$ both maps have value at least $g+1$, and both are bounded on this ray. Each has just one fixed point in $[g+1,\infty)$,
+and \eqref{fixedinequalities} implies $A_s\le z\le B_s$.
+
+\section{Filling the intervals}
+
+We now realize \eqref{rec} with zero error, starting from
+\[
+        (P,D,D,F),\qquad X=P+D,\qquad F=(g-1)X+P .
+\]
+We use $t=X/P\in I_g$, which ensures $P\le D\le F$. The starting top sum is $gX$.
+We construct each block with ending row of the same form at $X',P'$.
+
+At a mark take $t>2$ and $P'=D$, $D'=F$, so $X'=gX$. Put $F'=(g-1)X'+P'$.
+Raise the first top entry through the second to $F'$, sorting at the tie.
+The resulting top list is $(F,F')$ of sum $g^2X$.
+Raise the first bottom entry through the second to $F$ in the same way.
+This realizes $t'=M(t)$ with the full band $[g,g^2]$ for $T/X$.
+
+At an unmarked block take $t$ strictly below any finite right endpoint of $I_g$, let $P'=P$ and choose $X'=Pt'$ with $t'\in I_g$ and $L(t)\le t'\le H(t)$. Write $D'=X'-P$ and $F'=(g-1)X'+P$.
+First raise the smaller top entry through the larger to $F'$. The
+top sum is now
+\[
+       V=F+F'=g(F+P)+(g-1)(D'-F).
+\]
+Raise the second bottom entry to $F$. This is feasible because
+$F\le D'\le F'$. Both the top and the bottom moving ranks now
+have value $F$. Finish by increasing this common value to $D'$
+in finitely many alternating steps. At each step raise the smaller
+top entry first and then the second bottom entry to match it.
+Every upward transition occurs through a tie. These extra top runs
+stay at the smaller top rank.
+
+To justify the subdivision, $t'\le H(t)$ is exactly $V\le g^2X$,
+and $V\ge g(F+P)$. At matched values $x\in[F,D']$ the quotient
+$(F'+x)/(P+x)$ decreases from $V/(F+P)<g^2$ to $g$, since $F>D$.
+If $F=D'$ no further motion is required. Otherwise a sufficiently
+fine subdivision keeps each intermediate peak below $g^2$,
+since the additional rise of the quotient is the step size divided
+by $P+x$. All valleys are at least $g$.
+
+In a cycle containing marks the two extrema are therefore
+$g,g^2$, and the third is $(1+g^2)$ times the largest marked $t$
+by the proof of \eqref{markedmax} with zero error. A return to the same
+$t$ gives a scaled copy of the entire starting row, with dilation
+greater than one since $X$ strictly increases.
+
+For $0\le u\le1$ let $J=(1-u)L+uH$.
+A cycle of spacing $s$ starts at the fixed point of $J^{s-1}M$.
+A cycle of alternating spacings $1,s$ starts at the fixed point of
+$J^{s-1}M^2$. Both fixed points are at least $g+1$, by evaluation
+at $g+1$, and the second cycle's other marked input is $M(t)\le t$.
+The fixed points are continuous in $u$ by uniqueness and boundedness
+for fixed $g,s$. The first family starts at $A_s$ and the second
+ends at $B_s$. For $1<g<2$ use the second family only below $K$, since $M(K)=2$ would give a zero first-rank move at the second intended mark. The first family alone reaches $K$ for large $s$ by continuity, since $H^{s-1}M(K)\ge 2g^{s-1}>K$ eventually.
+Both initial fixed points at $u=0$ are strictly below $K$, since
+$M(K)=2$, $M^2(K)=2g<K$ and $L$ preserves $[2,K)$.
+All intermediate inputs are in $I_g$ since $M$ preserves $I_g$ and
+$J(t)\ge t$ there. More precisely, once an iterate of $J$ exceeds
+$K$, it cannot return, and $K$ itself cannot occur before the last
+iterate since $J(K)>K$ for $u>0$. Thus the whole range up to the
+cutoff is realized.
+
+To check overlap, at $s=1$ both values are $g+1$. For $s=2$,
+$HM(t)-t$ and $LM^2(t)-t$ have the same numerator
+\[
+       -(g-1)t^2+\big((g-1)(g^2+2)-1\big)t+2
+\]
+over the positive denominators $(g-1)(t-1)$ and $(g-1)t+1$.
+Thus the two ranges touch before truncation. For $s\ge3$ and $t\in I_g$ put $\mu=\max(2,g)$.
+Since $M(t)\ge\mu$ and $H(x)\ge gx$ for $x\ge2$,
+\[
+ L^2M^2(t)\le (g-1)(g^2+2)+2\le g^2\mu\le H^2M(t).
+\]
+Further iterations preserve this comparison since $L\le H$ on
+$[2,\infty)$. Evaluate at the fixed point of $L^{s-1}M^2$,
+which lies in $I_g$. It is at most the fixed point of $H^{s-1}M$.
+Thus the families cover the asserted union, with any finite cutoff endpoint supplied by the first family as above.
+
+
+\section{Counting components and defining the integers}
+
+Put $p=g-1$, $h=g+1/(g-1)$. Both endpoint sequences increase
+strictly, by evaluating the next defining map at the previous fixed
+point. For $g\ge2$ they tend to infinity since $L(t)\ge t+2$. For $1<g<2$, $A_s<K$ for all $s$ while $B_s\to\infty$ since $H(t)\ge gt$ for $t\ge2$. This proves that $K$ is covered. Since $M$ decreases and $M^2$ increases,
+\[
+  A_{s+2}<L(A_{s+1}),\qquad B_{s+1}>H(B_s).
+\]
+Consequently $B_s/A_{s+1}$ increases at each step by a factor
+greater than or equal to
+\[
+           \frac{h-2/((g+1)(g-1))}{p+2/(g+1)}>1 .
+\]
+Thus all intervals overlap their successors from the first overlap
+onwards. Every lower endpoint remains in $I_g$, so the component count is the least $s$ with $B_s\ge A_{s+1}$ even after intersecting with $I_g$.
+
+At $g=1$, order and $T/X\to1$ along a proper system force all four normalized coordinates to converge to $1/4$. Thus $W=4$, or $W/(1+g^2)=2$. Existence follows by closedness from the first intervals as $g\downarrow1$.
+
+\subsection*{Uniform estimates}
+As $g\to\infty$ we have, uniformly for all $s\ge1$,
+\begin{equation}\label{endpoints}
+ A_{s+1}=gp^s(1+O(g^{-2})),\qquad
+ B_s=gh^{s-1}(1+1/g+O(g^{-2})).
+\end{equation}
+For the first estimate use the exact equality
+\[
+ p^{-s}A_{s+1}
+  = g+\frac{g}{A_{s+1}-1}+\frac{2(1-p^{-s})}{p-1}
+\]
+and $A_{s+1}\ge gp^s$. For the second,
+\[
+ h^{1-s}B_s=
+ \frac{g^2}{g-1+1/B_s}
+ -\frac{2(1-h^{1-s})}{(g-1)(h-1)} .
+\]
+Use $B_s\ge g$ to see that this is $g+1+O(1/g)$.
+Define $\eta=\log(h/p)$. Taking logarithms gives
+\[
+ \log(A_{s+1}/B_s)=\log g-s\eta-1/g+O(g^{-2}),\qquad
+ \eta=\frac1g+\frac{3}{2g^2}+O(g^{-3}).
+\]
+The error in the first formula is independent of $s$ because the
+factor $\eta$ is kept exact. Applying it at the first overlap and
+one index earlier gives the asserted count
+$(\log g-1/g)/\eta+O(1)=g\log g-\tfrac32\log g+O(1)$.
+This completes the proof of Theorem~\ref{four}.
+
+\subsection*{A first-order formula}
+Call $(u,v)$ a gap of $\X_g$ if $u,v\in\X_g$, $u<v$, and
+$\X_g\cap(u,v)=\varnothing$. The gaps are exactly the pairs
+$(B_s,A_{s+1})$ before the first overlap. For fixed $s$ there is
+such a gap for all sufficiently large $g$, and \eqref{endpoints} gives
+\begin{equation}\label{fixedlimit}
+        g-A_{s+1}/B_s=s+1+O_s(1/g).
+\end{equation}
+No changing indices tending to infinity give finite limits.
+Indeed \eqref{endpoints} yields
+$A_{s+1}/B_s\le(g+C)e^{-s\eta}$ for an absolute $C>0$ when $g$
+is large. Since $\eta\ge1/g$ there,
+\[
+      g-A_{s+1}/B_s\ge g(1-e^{-s/g})-C
+                             \ge \frac{gs}{g+s}-C .
+\]
+The right side tends to infinity if both $g$ and $s$ do.
+
+Now define a set $E$ by the following formula in the ordered real field
+with a predicate for $\J_{2,4}$.
+\[
+ \begin{split}
+ x\in E\ \Longleftrightarrow\
+ &\forall R>4\ \forall\varepsilon>0\ \exists g>R\
+       \exists u,v\in\X_g\\
+ &\big[\,0<u<v,\quad(\forall t\in(u,v)\ \ t\notin\X_g),\quad
+                      |g-v/u-x|<\varepsilon\,\big].
+ \end{split}
+\]
+Membership in $\X_g$ is a polynomial substitution into the given
+predicate. By \eqref{fixedlimit} we have $\{2,3,\ldots\}\subseteq E$.
+Conversely take gaps with $g$ tending to infinity and errors tending
+to zero. Their indices must be bounded, so one index occurs along a
+subsequence and \eqref{fixedlimit} applies. Therefore $E=\{2,3,\ldots\}$
+and $E-E=\mathbb Z$. This proves Theorem~\ref{integers}.
+\hfill$\square$
+
+As an immediate consequence, the first-order theory of either expansion
+in Theorem~\ref{integers} is undecidable. Restrict quantifiers to the
+nonnegative elements of $E-E$ to interpret ordinary arithmetic with
+addition and multiplication \cite{TMR}. This concerns the full theory
+with the spectrum predicate. It does not settle membership testing for
+individual rational triples.
+
+\section{Verification and scope}
+At $g=4$ the normalized fiber consists of a point, two bounded intervals
+and a half-line. The fourth and fifth intervals already overlap.
+\begin{center}
+\begin{tikzpicture}[x=1.96cm,y=1cm]
+ \draw[thin,gray,->] (-.15,0) -- (6.52,0);
+ \foreach \x/\v in {0/5,1/10,2/20,3/40,4/80,5/160,6/320}
+   {\draw[gray] (\x,0.06)--(\x,-.06) node[below,black,font=\small] {$\v$};}
+ \fill (0,.29) circle[radius=2pt];
+ \draw[line width=2.3pt] ({ln(14.86546/5)/ln(2)},.29)--({ln(22.10106/5)/ln(2)},.29);
+ \draw[line width=2.3pt] ({ln(44.82151/5)/ln(2)},.29)--({ln(96.24695/5)/ln(2)},.29);
+ \draw[line width=2.3pt,->] ({ln(134.80713/5)/ln(2)},.29)--(6.52,.29);
+ \foreach \x/\v in {0/1,1.85/2,3.72/3,5.60/4}
+   {\node[above,font=\small] at (\x,.36) {$\v$};}
+\end{tikzpicture}
+
+{\small The four components of $\X_4$, numbered from the left on a logarithmic axis.}
+\end{center}
+
+For illustration the following counts use rational enclosures for the
+fixed points. The last two columns bracket the change from separation
+to overlap, with $j$ the first overlap index. The displayed ratios
+are rounded to four decimal places.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$g$ & Components $j$ & $A_j/B_{j-1}$ & $A_{j+1}/B_j$\\
+\midrule
+ 4 & 4 & 1.4006 & 0.9695\\
+ 5 & 6 & 1.2456 & 0.9490\\
+ 10 & 20 & 1.0236 & 0.9112\\
+ 20 & 55 & 1.0420 & 0.9873\\
+ 50 & 189 & 1.0184 & 0.9976\\
+ 100 & 453 & 1.0070 & 0.9969\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{check\_four.py} also checks sample cycles,
+the common endpoint at $s=2$ and the first six fixed-index limits.
+The companion \texttt{check\_general.py} constructs the periods
+in \eqref{inner} using rational arithmetic and checks the moving
+ranks, ties, extrema and scaling. The file \texttt{check\_cap.py} verifies exact cycles at the finite cutoff and across $g=2$. These checks are independent of
+the proofs.
+
+\paragraph{Formal verification.}
+The Lean~4 supplement \cite{Lean,Mathlib} proves the unbounded fiber
+complexity and nonsemialgebraicity in Theorem~\ref{general} in
+the closure of periodic systems. It uses $r=k-2$ and $\ell=m-1$.
+The file \texttt{TrNatMain} combines the block estimates, construction,
+passage to the closure and the polynomial root argument.
+In Lean the conclusion excludes a uniform bound on the number of cuts
+needed to separate true from false points along each fiber. A uniform
+bound of $d$ components would give at most $2d$ such cuts by using
+finite endpoints. The formal construction uses coarser estimates on $W$ than
+\eqref{inner} and a sparse sequence of spacings, sufficient for
+unbounded complexity. \texttt{TrNatAffine} proves equivalence between
+the sampled and continuous periodic formulations for all three coordinates.
+The arithmetic statement in \texttt{TrNatMain} takes the correspondence
+in Section~2 as an explicit hypothesis, supplied mathematically by
+\cite{RCR}. The o-minimal consequence uses the cited uniform finiteness
+theorem. The exact four-dimensional classification and the definition
+of the integers in Theorems~\ref{four} and~\ref{integers} are proved
+in this paper by hand.
+
+\paragraph{AI acknowledgement.}
+OpenAI models assisted with the arguments, formalization, computations
+and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{RoyTop} D. Roy. \emph{On the topology of Diophantine approximation spectra}.
+\href{https://doi.org/10.1112/S0010437X17007126}{Compos. Math. 153} (2017), 1512--1546.
+\bibitem{Counter} M. Rivard-Cooke and D. Roy. \emph{Counter-examples in parametric geometry of numbers}.
+\href{https://doi.org/10.4064/aa191217-9-4}{Acta Arithmetica 196} (2020), 303--323.
+\bibitem{RCR} M. Rivard-Cooke and D. Roy. \emph{Best versus uniform Diophantine approximation}.
+\href{https://doi.org/10.4064/aa250407-3-2}{Acta Arithmetica}, online 2 December 2026.
+Numbering follows \href{https://arxiv.org/abs/2504.03106}{arXiv:2504.03106}.
+\bibitem{RoyPGN} D. Roy. \emph{On Schmidt and Summerer parametric geometry of numbers}.
+\href{https://annals.math.princeton.edu/2015/182-2/p09}{Ann. of Math. 182} (2015), 739--786.
+\bibitem{Coste} M. Coste. \emph{An introduction to o-minimal geometry}. Lecture notes,
+\href{https://arxiv.org/abs/2611.32426}{arXiv:2611.32426}.
+\bibitem{TwoForms} R. Gounder and S. Schmidt. \emph{Two linear forms suffice for a nonsemialgebraic spectrum}. Companion manuscript, 2026.
+\bibitem{TMR} A. Tarski, A. Mostowski and R. M. Robinson. \emph{Undecidable Theories}. North-Holland, 1953.
+\bibitem{Lean} L. de Moura and S. Ullrich. \emph{The Lean 4 theorem prover and programming language}. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{CADE 28} (2021), 625--635.
+\bibitem{Mathlib} The mathlib Community. \emph{The Lean mathematical library}. \href{https://doi.org/10.1145/3372885.3373824}{CPP} (2020), 367--381.
+\end{thebibliography}
+\end{document}
